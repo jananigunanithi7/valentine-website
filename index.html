@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Will You Be My Valentine? 💖</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="yesMessage" class="love-popup">
+  <h2>YAYYYY 🥹💖</h2>
+  <p>
+    You just made me the happiest person ever.  
+    I love you from infinity to +infinity 💕🎀🫂
+  </p>
+</div>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Hey My Love 💕</h1>
+        <p>I made something special just for you</p>
+        <button class="btn" onclick="exploreLove()">Let’s Explore Love 💕</button>
+
+    </section>
+    <div id="hiddenContent" class="hidden">
+
+
+    <!-- MEMORIES SECTION -->
+    <section class="memories" id="memories">
+    <h2>Our Little World 💖</h2>
+
+    <div class="photo-gallery">
+        <img src="images/pic1 - valen web.jpeg" alt="Our memory 1">
+        <img src="images/pic2 - valen web.jpeg" alt="Our memory 2">
+        <img src="images/pic3 - valen web.jpeg" alt="Our memory 3">
+    </div>
+
+    <p>Every moment with you is my favorite memory 🥰</p>
+</section>
+
+
+
+
+    <!-- LOVE LETTER -->
+    <section class="letter">
+    <h2>My Love Letter to You 💌</h2>
+
+    <p>
+        Himesh,
+    </p>
+
+    <p>
+        It’s been <strong>1 year, 1 month, and 1 day</strong> since we’ve been together.
+        All these days, we’ve been through so many changes, situations, and moments.
+        But the most important thing is…
+        <br><br>
+        <em>You never gave up on me.</em>
+    </p>
+
+    <p>
+        You stood by me through my thick and thin,
+        you cherished me every single day,
+        and the way you care for me and love me
+        makes me feel like <strong>the luckiest person in the world</strong>.
+    </p>
+
+    <p>
+        Even during your own down phases,
+        you still chose to look out for me.
+        That alone means more to me than words can explain.
+    </p>
+
+    <p>
+        I promise to be with you,
+        through every phase of your life,
+        just like you’ve always been with me.
+    </p>
+
+    <p class="signature">
+        I LOVE YOU FROM −∞ TO +∞ <br>
+        My Shaylaa 😘🎀🫂
+    </p>
+</section>
+
+
+    <!-- BIG QUESTION -->
+    <section class="question">
+    <h2>Will You Be My Valentine? 💘</h2>
+
+    <div class="buttons">
+        <button class="yes" onclick="showLoveMessage()">YES 💕</button>
+
+        <button class="no" id="noBtn">NO 😏</button>
+    </div>
+<p id="yesMessage" class="yes-message">
+    YAYYYYY 😭💖💍  
+    I knew you’d say YES!  
+    You just made me the happiest person ever 🥰  
+    Happy Valentine’s Day, my love 💘
+</p>
+</section>
+
+
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with all my love 💕</p>
+    </footer>
+
+<div class="hearts"></div>
+
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const noBtn = document.getElementById("noBtn");
+
+    document.addEventListener("mousemove", (e) => {
+        const btnRect = noBtn.getBoundingClientRect();
+        const distance = 120;
+
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+        const btnX = btnRect.left + btnRect.width / 2;
+        const btnY = btnRect.top + btnRect.height / 2;
+
+        const dx = mouseX - btnX;
+        const dy = mouseY - btnY;
+
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < distance) {
+            const newX = Math.random() * (window.innerWidth - btnRect.width);
+            const newY = Math.random() * (window.innerHeight - btnRect.height);
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+    });
+});
+</script>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* 🔹 EXPLORE LOVE BUTTON */
+    window.exploreLove = function () {
+        const content = document.getElementById("hiddenContent");
+        content.style.display = "block";
+        content.scrollIntoView({ behavior: "smooth" });
+    };
+    window.showLoveMessage = function () {
+  const msg = document.getElementById("yesMessage");
+  msg.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+
+
+    /* 🔹 NO BUTTON RUN-AWAY LOGIC */
+    const noBtn = document.getElementById("noBtn");
+    if (!noBtn) return;
+
+    document.addEventListener("mousemove", (e) => {
+        const btnRect = noBtn.getBoundingClientRect();
+        const distance = 120;
+
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+        const btnX = btnRect.left + btnRect.width / 2;
+        const btnY = btnRect.top + btnRect.height / 2;
+
+        const dx = mouseX - btnX;
+        const dy = mouseY - btnY;
+
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < distance) {
+            const newX = Math.random() * (window.innerWidth - btnRect.width);
+            const newY = Math.random() * (window.innerHeight - btnRect.height);
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+    });
+
+});
+</script>
+</body>
+</html>
